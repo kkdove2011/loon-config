@@ -1,0 +1,5 @@
+#!name=谷歌翻译练习诊断
+#!desc=仅排除 translate.google.com 的 HTTPS 解密，用于对照测试练习设置页。沿用现有代理规则。
+
+[Mitm]
+hostname = -translate.google.com
