@@ -11,7 +11,7 @@
 | `10.180.120.168` | 原配置已列出的内网主机 |
 | `10.180.1.33` | ASM 客户端及 NAC 助手的服务端，TCP 80 |
 | `10.180.120.12` | YUNO 服务端，TCP 443 |
-| `10.180.248.251` | 解析 YUNO 的办公 DNS |
+| `10.180.248.251` | 办公 DNS，供其他内网域名和排查时使用 |
 
 在 Mac「终端」运行缺少的命令。已添加的路由可直接进入验证步骤。临时路由在重启后需要重新添加。
 
@@ -28,13 +28,13 @@ sudo route -n add -host 10.180.248.251 10.180.56.1
 
 在装有 Loon 的 Mac 上打开链接，按 Loon 的提示导入并启用。如果浏览器没有唤起 Loon，可以复制 [插件原始地址](https://raw.githubusercontent.com/kkdove2011/loon-config/main/plugins/MacOfficeSplit.plugin) 到 Loon 的插件管理中手动添加。
 
-主配置的 `interface-mode` 使用 `auto`，让 Loon 使用 macOS 的路由。插件对办公域名启用代理绕过和真实 IP，对已确认的目的地址使用直连，YUNO 的域名通过公司 DNS 解析。
+主配置的 `interface-mode` 使用 `auto`，让 Loon 使用 macOS 的路由。插件对办公域名启用代理绕过和真实 IP，对已确认的目的地址使用直连，并将 `yunoint.luxshare-tech.com` 固定映射到 `10.180.120.12`。YUNO 迁移服务器后，需更新插件中的 `[Host]` 和对应的 macOS 路由。
 
-插件的 `10.180.0.0/16` 用于绕过 Loon TUN，macOS 仍按各目的地址的路由选择网卡。启用插件前若已经在主配置里为 YUNO 写过 `[Host]` 映射，请保留一个一致的定义。
+插件的 `10.180.0.0/16` 用于绕过 Loon TUN，macOS 仍按各目的地址的路由选择网卡。启用插件前，移除主配置中旧的 YUNO `[Host]` 映射，以免与插件的固定 IP 定义冲突。
 
 ## 验证
 
-先确认四个目标均显示 `gateway: 10.180.56.1` 和 `interface: en0`，再确认办公 DNS 返回 `10.180.120.12`。
+先确认四个目标均显示 `gateway: 10.180.56.1` 和 `interface: en0`，再用系统解析检查 YUNO 是否返回 `10.180.120.12`。
 
 ```bash
 for ip in 10.180.120.168 10.180.1.33 10.180.120.12 10.180.248.251; do
@@ -44,7 +44,7 @@ dig +short @10.180.248.251 yunoint.luxshare-tech.com A
 dscacheutil -q host -a name yunoint.luxshare-tech.com
 ```
 
-`dig` 验证公司 DNS，`dscacheutil` 验证系统解析。如果前者成功、后者没有返回真实 IP，先核对 Loon 当前启用的配置及插件，再重启 Loon，并用 `⌘Q` 完全退出 Chrome 后重试。[打开 YUNO](https://yunoint.luxshare-tech.com/YUNO/YUNOWeb/)
+`dig` 查询公司 DNS，便于核对固定地址是否仍然有效。`dscacheutil` 检查当前系统解析。如果系统没有返回预期地址，先核对 Loon 当前启用的配置及插件，再重启 Loon，并用 `⌘Q` 完全退出 Chrome 后重试。[打开 YUNO](https://yunoint.luxshare-tech.com/YUNO/YUNOWeb/)
 
 ## 撤销
 

@@ -1,7 +1,8 @@
 #!name=macOS 办公 Wi-Fi 分流
-#!desc=供已配置办公路由的 Mac 使用。办公域名和内网地址直连，YUNO 使用公司 DNS。
+#!desc=供已配置办公路由的 Mac 使用。办公域名和内网地址直连，YUNO 使用固定内网 IP。
 #!author=kkdove2011
 #!homepage=https://github.com/kkdove2011/loon-config
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/WiFi.png
 #!date=2026-12-11
 
 [General]
@@ -20,4 +21,4 @@ IP-CIDR,10.180.120.12/32,DIRECT,no-resolve
 IP-CIDR,10.180.248.251/32,DIRECT,no-resolve
 
 [Host]
-yunoint.luxshare-tech.com = server:10.180.248.251
+yunoint.luxshare-tech.com = 10.180.120.12
