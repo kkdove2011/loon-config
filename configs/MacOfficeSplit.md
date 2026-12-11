@@ -24,7 +24,11 @@ sudo route -n add -host 10.180.248.251 10.180.56.1
 
 ## 导入 Loon 插件
 
-将 [MacOfficeSplit.plugin](https://raw.githubusercontent.com/kkdove2011/loon-config/main/plugins/MacOfficeSplit.plugin) 的原始地址添加到 macOS 版 Loon 的插件管理并启用。主配置的 `interface-mode` 使用 `auto`，让 Loon 使用 macOS 的路由。插件对办公域名启用代理绕过和真实 IP，对已确认的目的地址使用直连，YUNO 的域名通过公司 DNS 解析。
+[在 Loon 中一键安装办公分流插件](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fkkdove2011%2Floon-config%2Fmain%2Fplugins%2FMacOfficeSplit.plugin)
+
+在装有 Loon 的 Mac 上打开链接，按 Loon 的提示导入并启用。如果浏览器没有唤起 Loon，可以复制 [插件原始地址](https://raw.githubusercontent.com/kkdove2011/loon-config/main/plugins/MacOfficeSplit.plugin) 到 Loon 的插件管理中手动添加。
+
+主配置的 `interface-mode` 使用 `auto`，让 Loon 使用 macOS 的路由。插件对办公域名启用代理绕过和真实 IP，对已确认的目的地址使用直连，YUNO 的域名通过公司 DNS 解析。
 
 插件的 `10.180.0.0/16` 用于绕过 Loon TUN，macOS 仍按各目的地址的路由选择网卡。启用插件前若已经在主配置里为 YUNO 写过 `[Host]` 映射，请保留一个一致的定义。
 
