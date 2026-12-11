@@ -39,9 +39,9 @@ printf 'nameserver 10.180.248.251\n' | sudo tee /etc/resolver/luxshare-tech.com
 
 在装有 Loon 的 Mac 上打开链接，按 Loon 的提示导入并启用。如果浏览器没有唤起 Loon，可以复制 [插件原始地址](https://raw.githubusercontent.com/kkdove2011/loon-config/main/plugins/MacOfficeSplit.plugin) 到 Loon 的插件管理中手动添加。
 
-主配置的 `interface-mode` 使用 `auto`，让 Loon 使用 macOS 的路由。插件对办公域名启用代理绕过和真实 IP，对已确认的目的地址使用直连，并将 `yunoint.luxshare-tech.com` 固定映射到 `10.180.120.12`。YUNO 迁移服务器后，需更新插件中的 `[Host]` 和对应的 macOS 路由。
+主配置的 `interface-mode` 使用 `auto`，让 Loon 使用 macOS 的路由。插件为办公域名启用代理绕过、真实 IP 和直连规则。YUNO 和其他 `luxshare-tech.com` 子域名统一由 macOS 分域 DNS 解析。
 
-插件的 `10.180.0.0/16` 用于绕过 Loon TUN，macOS 仍按各目的地址的路由选择网卡。启用插件前，移除主配置中旧的 YUNO `[Host]` 映射，以免与插件的固定 IP 定义冲突。
+插件的 `10.180.0.0/16` 用于绕过 Loon TUN，macOS 仍按各目的地址的路由选择网卡。若主配置里还有旧的 YUNO `[Host]` 固定映射，也请删除，让公司 DNS 返回最新地址。
 
 ## 验证
 
@@ -56,7 +56,7 @@ dig +short @10.180.248.251 yunoint.luxshare-tech.com A
 dscacheutil -q host -a name yunoint.luxshare-tech.com
 ```
 
-`dig` 直接查询公司 DNS，`dscacheutil` 检查当前系统解析。如果 Chrome 仍缓存之前的 `NXDOMAIN`，用 `⌘Q` 完全退出 Chrome 后重试。[打开 YUNO](https://yunoint.luxshare-tech.com/YUNO/YUNOWeb/)
+对比 `dig` 和 `dscacheutil` 的结果，确认公司 DNS 和系统解析一致。如果 Chrome 仍缓存之前的 `NXDOMAIN`，用 `⌘Q` 完全退出 Chrome 后重试。[打开 YUNO](https://yunoint.luxshare-tech.com/YUNO/YUNOWeb/)
 
 ## 撤销
 
