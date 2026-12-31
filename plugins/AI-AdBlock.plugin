@@ -1,0 +1,9 @@
+#!name=AI的垃圾广告库
+#!desc=按应用精准拦截广告；2026-12-31 更新企业滴滴开屏广告。
+#!author=kkdove2011
+#!homepage=https://github.com/kkdove2011/loon-config
+#!icon=https://raw.githubusercontent.com/kkdove2011/loon-config/main/icons/AI-AdBlock.png
+
+[Script]
+# 企业滴滴：仅移除开屏背景广告位，保留其他营销内容
+response if ${url} ~= /^https?:\/\/eos-marketing\.es\.xiaojukeji\.com\/api\/eos\/promotion\/list\/v3(?:\?.*)?$/i && ${request.method} == "GET" && ${response.status} == 200 then script("https://raw.githubusercontent.com/kkdove2011/loon-config/main/scripts/ai-adblock/didi-enterprise-splash.js") with tag="企业滴滴开屏广告", timeout=5, requires_body=true
